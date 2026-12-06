@@ -170,4 +170,81 @@ function openMessage() {
 }
 </script>
 
+<style>
+#floating-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatHeart 9s linear forwards;
+  opacity: 0;
+}
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+  .floating-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 9999;
+  pointer-events: none;
+  color: #ff80ab;
+  animation: floatHeart linear forwards;
+  opacity: 0;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-heart {
+    display: none;
+  }
+}
+</style>
+
+<div id="floating-hearts"></div>
+
+<script>
+(function () {
+  const container = document.getElementById('floating-hearts');
+  const hearts = ['💗', '💕', '💖', '❤️', '💞'];
+
+  function createHeart() {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+    heart.style.animationDuration = (7 + Math.random() * 5) + 's';
+    container.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+  }
+
+  setInterval(createHeart, 650);
+})();
+</script>
+
 </body></html>
