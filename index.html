@@ -44,7 +44,7 @@ ul{padding-left:22px;margin:6px 0}li{padding:3px 0}.center{text-align:center}
 <div class="eyebrow">A little message from my heart</div><div class="heart">💗</div>
 <h1>I'm Really Sorry</h1><div class="subtitle">To My Favourite Girl</div>
 <p>I made this little place to say what I sometimes struggle to express properly.</p>
-<button class="btn" onclick="document.getElementById('apology').scrollIntoView({behavior:'smooth'})">Open my message 💌</button>
+<button class="btn" onclick="openMessage()">Open my message 💌</button>
 <p class="small">Made with care, honesty and friendship.</p></div></header>
 <main><p style="text-align:center"><a href="#memories">Our memories 📸</a> · <a href="#agreement">Best Friends Agreement 💗</a></p>
 <section class="section letter" id="apology"><div class="eyebrow">A sincere apology</div><h2>I'm sorry for the times I hurt you 🥺</h2>
@@ -164,27 +164,17 @@ ul{padding-left:22px;margin:6px 0}li{padding:3px 0}.center{text-align:center}
 </main><footer class="small center" style="padding:24px">Made with sincerity • A friendship promise, freely chosen by both</footer>
 
 <script>
-(function () {
+function openMessage() {
   const frame = document.getElementById('memory-song');
-  if (!frame) return;
-  let loaded = false;
-  const startSong = () => {
-    if (loaded) return;
-    loaded = true;
+
+  if (frame && frame.src === 'about:blank') {
     frame.src = frame.dataset.src;
-  };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        startSong();
-        observer.disconnect();
-      }
-    }, { threshold: 0.35 });
-    observer.observe(frame);
-  } else {
-    frame.addEventListener('click', startSong, { once: true });
   }
-})();
+
+  document.getElementById('apology').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
 </script>
 
 </body></html>
