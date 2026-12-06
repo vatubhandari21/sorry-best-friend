@@ -222,6 +222,13 @@ function openMessage() {
     display: none;
   }
 }
+  #floating-hearts {
+    pointer-events: none;
+}
+
+.floating-heart {
+    opacity: 0.4 !important;
+}
 </style>
 
 <div id="floating-hearts"></div>
@@ -236,14 +243,14 @@ function openMessage() {
     heart.className = 'floating-heart';
     heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
     heart.style.left = Math.random() * 100 + '%';
-    heart.style.fontSize = (14 + Math.random() * 22) + 'px';
-    heart.style.animationDuration = (7 + Math.random() * 5) + 's';
+   heart.style.fontSize = (14 + Math.random() * 8) + 'px';
+   heart.style.animationDuration = (10 + Math.random() * 5) + 's';
     container.appendChild(heart);
 
     setTimeout(() => heart.remove(), 12000);
   }
 
-  setInterval(createHeart, 650);
+  setInterval(createHeart, 1800);
 })();
 </script>
 
