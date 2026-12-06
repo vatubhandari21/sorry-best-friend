@@ -118,22 +118,15 @@ ul{padding-left:22px;margin:6px 0}li{padding:3px 0}.center{text-align:center}
 </section>
 
 
-<section class="section" id="song">
-  <div class="eyebrow">A melody for our memories</div>
-  <h2>🎵 A Song for You</h2>
-  <p>This song reminded me of our memories. I hope you enjoy listening.</p>
-  <div class="song-frame">
-    <iframe
-      id="memory-song"
-      title="A song for our memories"
-      data-src="https://www.youtube-nocookie.com/embed/JV5jLiMk0_Y?autoplay=1&mute=0&playsinline=1&rel=0"
-      src="about:blank"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen></iframe>
-  </div>
-  <p class="small">The song will try to start when this section enters view. Some browsers block sound until you tap Play in the player.</p>
-</section>
+<div style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;">
+  <iframe
+    id="memory-song"
+    src="about:blank"
+    data-src="https://www.youtube-nocookie.com/embed/JV5jLiMk0_Y?autoplay=1&loop=1&playlist=JV5jLiMk0_Y&playsinline=1"
+    title="Background music"
+    allow="autoplay; encrypted-media">
+  </iframe>
+</div>
 
 <section class="section" id="agreement"><div class="eyebrow">A promise we choose together</div><h2>💗 Our Best Friends Agreement</h2>
 <p class="center">Between Two Special Best Friends<br><b>Me &amp; My Favourite Girl ❤️</b></p>
