@@ -229,6 +229,15 @@ function openMessage() {
 .floating-heart {
     opacity: 0.4 !important;
 }
+  /* Make all 9 memory photos unclickable */
+a:has(img[src*="memory-"]) {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+a img[src*="memory-"] {
+    pointer-events: none !important;
+}
 </style>
 
 <div id="floating-hearts"></div>
